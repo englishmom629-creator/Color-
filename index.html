@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🎨 لعبة اللون الصحيح 🎨</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    font-family: "Cairo", sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+  }
+
+  h1 {
+    color: #2c3e50;
+    text-shadow: 1px 1px 2px #00000020;
+  }
+
+  #colorName {
+    font-size: 30px;
+    margin: 20px;
+    font-weight: bold;
+  }
+
+  .btn {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .btn:hover {
+    transform: scale(1.1);
+  }
+
+  #score {
+    margin-top: 20px;
+    font-size: 22px;
+  }
+
+  #message {
+    font-size: 20px;
+    margin-top: 10px;
+    height: 24px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎯 اضغط على اللون الصحيح!</h1>
+<div id="colorName">...</div>
+<div>
+  <button class="btn" id="btn1"></button>
+  <button class="btn" id="btn2"></button>
+  <button class="btn" id="btn3"></button>
+</div>
+<div id="message"></div>
+<div id="score">النقاط: 0</div>
+
+<script>
+const colors = [
+  { name: "أحمر", value: "red" },
+  { name: "أزرق", value: "blue" },
+  { name: "أخضر", value: "green" },
+  { name: "أصفر", value: "yellow" },
+  { name: "وردي", value: "pink" },
+  { name: "برتقالي", value: "orange" },
+];
+
+let score = 0;
+const colorNameEl = document.getElementById("colorName");
+const btns = [document.getElementById("btn1"), document.getElementById("btn2"), document.getElementById("btn3")];
+const message = document.getElementById("message");
+const scoreEl = document.getElementById("score");
+
+function newRound() {
+  const correct = colors[Math.floor(Math.random() * colors.length)];
+  const options = [correct];
+
+  // نضيف لونين عشوائيين إضافيين
+  while (options.length < 3) {
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    if (!options.includes(randomColor)) options.push(randomColor);
+  }
+
+  // نخلطهم
+  options.sort(() => Math.random() - 0.5);
+
+  // نعرض الاسم فقط (بالعربي)
+  colorNameEl.textContent = correct.name;
+
+  // نعيّن الأزرار
+  for (let i = 0; i < 3; i++) {
+    btns[i].style.backgroundColor = options[i].value;
+    btns[i].onclick = () => checkAnswer(options[i], correct);
+  }
+}
+
+function checkAnswer(chosen, correct) {
+  if (chosen === correct) {
+    score++;
+    message.textContent = "✅ صحيح!";
+  } else {
+    score--;
+    message.textContent = "❌ خطأ!";
+  }
+  scoreEl.textContent = "النقاط: " + score;
+  setTimeout(() => { message.textContent = ""; newRound(); }, 700);
+}
+
+newRound();
+</script>
+
+</body>
+</html>
